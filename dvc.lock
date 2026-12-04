@@ -9,8 +9,8 @@ stages:
       size: 34445126
     - path: data/raw/ratings_small.csv
       hash: md5
-      md5: 85ed2b4521d89e796871e8b77a2087bf
-      size: 2438441
+      md5: 3931a2f9f621b3ded477ed99783f0577
+      size: 2438541
     - path: requirements.txt
       hash: md5
       md5: 1c3dbd31b32aa6f6310333d7182e2696
@@ -31,7 +31,7 @@ stages:
     outs:
     - path: data/interim/csv_ingestion.json
       hash: md5
-      md5: 20d040e28fecbf58a1861c2991d0fb21
+      md5: a8d3951f9056c51d38ef16f817f08254
       size: 126
     - path: data/interim/movies_ingested.csv
       hash: md5
@@ -39,8 +39,8 @@ stages:
       size: 34445196
     - path: data/interim/ratings_ingested.csv
       hash: md5
-      md5: 2a2bcd88289a70fd8f7e08bd8e62e53b
-      size: 2338429
+      md5: 03077bcd00ec2e1632f20f26ac9ac4a9
+      size: 2338525
   csv_validation:
     cmd: python -m src.csv_validation
     deps:
@@ -50,8 +50,8 @@ stages:
       size: 34445196
     - path: data/interim/ratings_ingested.csv
       hash: md5
-      md5: 2a2bcd88289a70fd8f7e08bd8e62e53b
-      size: 2338429
+      md5: 03077bcd00ec2e1632f20f26ac9ac4a9
+      size: 2338525
     - path: src/csv_ingestion.py
       hash: md5
       md5: 23062ccf2fb1ab311b32f523219b73ab
@@ -86,7 +86,7 @@ stages:
     outs:
     - path: data/interim/csv_validation.json
       hash: md5
-      md5: fad836979d4bce76f793c7161177cc58
+      md5: 368ed3ee727bbfec6e58b001cd185f44
       size: 869
     - path: data/interim/movies_valid.csv
       hash: md5
@@ -240,11 +240,11 @@ stages:
       size: 212
     - path: data/interim/csv_ingestion.json
       hash: md5
-      md5: 20d040e28fecbf58a1861c2991d0fb21
+      md5: a8d3951f9056c51d38ef16f817f08254
       size: 126
     - path: data/interim/csv_validation.json
       hash: md5
-      md5: fad836979d4bce76f793c7161177cc58
+      md5: 368ed3ee727bbfec6e58b001cd185f44
       size: 869
     - path: data/interim/image_preprocessing.json
       hash: md5
@@ -301,5 +301,5 @@ stages:
       size: 2338333
     - path: data/processed/statistics.json
       hash: md5
-      md5: b6c09ef387cb2f0bca59fb04b6b1fc12
+      md5: 76f8fcfd9fd8d32b30d9ac989f80e463
       size: 2182
