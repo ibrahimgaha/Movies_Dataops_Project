@@ -16,3 +16,7 @@ pgdata/
 /data/raw/
 /data/interim/
 /data/processed/
+/models/
+/mlruns/
+/data/features/
+/reports/runs/

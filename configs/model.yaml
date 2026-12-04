@@ -1,0 +1,11 @@
+modalities: [image, text]
+encoders:
+  image: resnet18
+  text: minilm
+freeze_encoders: true
+fusion:
+  name: concat
+  dim: 256
+  dropout: 0.2
+modality_dropout: 0.2
+head: multilabel

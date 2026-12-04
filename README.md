@@ -134,3 +134,32 @@ DATA_CARD.md
 ```
 
 Les scripts des phases précédentes restent à la racine et leurs rapports restent dans `reports/`. Le [plan des futures étapes](src/future/README.md) réserve les interfaces d’extraction, de fusion, d’entraînement, d’évaluation et de suivi MLflow. Les découpages train, validation et test seront définis avec la tâche d’apprentissage.
+
+## Tâche 4 : modèles multimodaux et expériences
+
+La Tâche 4 prédit les genres d'un film à partir de son affiche et de son résumé. Le pipeline est déclaré dans `ml/dvc.yaml` et réutilise les sorties de `dvc.yaml` sans les modifier. Le modèle retenu en Tâche 3, la concaténation des deux représentations, est comparé à deux modèles unimodaux et à une fusion tardive simple.
+
+```powershell
+$env:Path = "$(Join-Path $PWD '.venv/Scripts');$env:Path"
+$env:HF_HUB_OFFLINE = '1'
+python -m pip install -r requirements.txt
+dvc repro dvc.yaml
+dvc repro ml/dvc.yaml
+mlflow ui --backend-store-uri .\mlruns
+```
+
+`dvc repro ml/dvc.yaml` exécute quatre étapes : `ml_dataset` écrit `data/processed/ml/` (index et découpage figé), `features` calcule les embeddings figés dans `data/features/`, `train` entraîne les quatre variantes sur trois graines, `evaluate` écrit `reports/metrics.json`, `reports/metrics.csv`, `reports/modality_ablation.json` et les figures de `reports/plots/`. Chaque exécution est enregistrée dans `mlruns/` avec la configuration, le commit Git, l'empreinte de `dvc.lock`, les courbes par époque et le meilleur point de contrôle.
+
+| Commande | Effet |
+| --- | --- |
+| `python -m src.dataset` | Reconstruit l'index d'apprentissage depuis `data/processed/movies_multimodal.csv` |
+| `python -m src.features` | Recalcule les embeddings figés (ResNet-18 et encodeur textuel) |
+| `python -m src.train --all` | Entraîne les quatre variantes sur les graines de `configs/params.yaml` |
+| `python -m src.train --variant concat --seeds 42 --epochs 2` | Exécution courte d'une variante |
+| `python -m src.evaluate` | Tableau comparatif, suppression de modalité et figures |
+| `python -m pytest -q tests/test_models.py` | Dimensions, modalité absente, sur-apprentissage, reproductibilité |
+| `python -m tests.demo_training` | Entraînement de fumée sur CPU, utilisé par la CI |
+
+Les fichiers de configuration sont `configs/model.yaml` (modalités, encodeurs, fusion, dropout de modalité) et les sections `dataset`, `features`, `train` et `evaluate` de `configs/params.yaml`. Changer d'encodeur ou de fusion se fait dans ces fichiers, sans toucher à `src/train.py`. La métrique principale est le F1 macro : les genres sont multiples et déséquilibrés, et cette mesure traite chaque genre à égalité. La précision moyenne (AP macro) est la métrique secondaire. Le seuil de décision est choisi sur la validation, et l'ensemble de test n'est évalué qu'après la sélection.
+
+Le décodeur textuel privilégie le cache local Hugging Face. Sur une machine sans réseau, exécuter une fois `python -c "from transformers import AutoModel; AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')"` avec accès réseau, puis relancer le pipeline hors ligne.

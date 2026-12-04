@@ -1,0 +1,94 @@
+# Pipeline de la Tache 4 : chargement, embeddings figes, entrainement et evaluation.
+# Commande unique : dvc repro ml/dvc.yaml
+# Le pipeline de la Tache 3 reste dans dvc.yaml et n'est pas modifie.
+stages:
+  ml_dataset:
+    wdir: ..
+    cmd: python -m src.dataset
+    deps:
+      - src/settings.py
+      - src/ml_config.py
+      - src/ml_data.py
+      - src/dataset.py
+      - configs/model.yaml
+      - data/processed/movies_multimodal.csv
+    params:
+      - configs/params.yaml:
+          - dataset
+    outs:
+      - data/processed/ml
+
+  features:
+    wdir: ..
+    cmd: python -m src.features
+    deps:
+      - src/settings.py
+      - src/ml_config.py
+      - src/ml_data.py
+      - src/features.py
+      - src/models
+      - configs/model.yaml
+      - data/processed/ml
+    params:
+      - configs/params.yaml:
+          - features
+          - dataset
+          - train.batch_size
+          - train.num_threads
+    outs:
+      - data/features
+
+  train:
+    wdir: ..
+    cmd: python -m src.train --all
+    deps:
+      - src/settings.py
+      - src/ml_config.py
+      - src/ml_data.py
+      - src/ml_metrics.py
+      - src/ml_tracking.py
+      - src/train.py
+      - src/models
+      - configs/model.yaml
+      - data/features
+      - data/processed/ml
+    params:
+      - configs/params.yaml:
+          - train
+          - dataset
+          - features
+      - configs/model.yaml:
+    outs:
+      - models
+      - reports/runs
+
+  evaluate:
+    wdir: ..
+    cmd: python -m src.evaluate
+    deps:
+      - src/settings.py
+      - src/ml_config.py
+      - src/ml_data.py
+      - src/ml_metrics.py
+      - src/evaluate.py
+      - src/train.py
+      - src/models
+      - models
+      - reports/runs
+      - data/features
+      - data/processed/ml
+    params:
+      - configs/params.yaml:
+          - evaluate
+          - dataset
+          - train.batch_size
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/plots:
+          cache: false
+    outs:
+      - reports/metrics.csv
+      - reports/modality_ablation.json
+      - reports/plots.json

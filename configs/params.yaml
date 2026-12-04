@@ -33,3 +33,44 @@ postgres:
   schema: movie_dataops
   connect_timeout: 5
   chunk_size: 10000
+dataset:
+  index_subdir: ml
+  max_labels: 18
+  text_length: 64
+  image_size: 224
+  test_fraction: 0.15
+  val_fraction: 0.15
+  seed: 42
+  horizontal_flip: true
+  flip_probability: 0.5
+  num_workers: 0
+
+train:
+  seeds: [42, 43, 44]
+  variants: [image, text, late, concat]
+  epochs: 6
+  batch_size: 16
+  encoder_lr: 0.00005
+  fusion_lr: 0.001
+  weight_decay: 0.01
+  gradient_clip: 1.0
+  scheduler_patience: 1
+  early_stopping_patience: 2
+  class_weighting: true
+  num_threads: 4
+  device: auto
+  limit_batches: 0
+  checkpoint_dir: models
+  mlflow:
+    enabled: true
+    experiment: movies-multimodal-task4
+    tracking_dir: mlruns
+
+features:
+  use_cache: true
+  dir: data/features
+
+evaluate:
+  threshold: 0.5
+  report_dir: reports
+  plots_dir: reports/plots

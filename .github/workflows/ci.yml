@@ -22,3 +22,22 @@ jobs:
         run: python -m pytest -q
       - name: Exécuter la démonstration DVC
         run: python -m tests.demo_pipeline
+
+  modeles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Installer les dependances de la Tache 4
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.0 torchvision==0.24.0
+      - name: Installer les autres dependances
+        run: python -m pip install pandas numpy Pillow PyYAML pytest ruff mlflow matplotlib transformers
+      - name: Verifier le code
+        run: python -m ruff check --select E9,F src tests *.py
+      - name: Tester les modeles
+        run: python -m pytest -q tests/test_models.py
+      - name: Entrainement de fumee CPU
+        run: python -m tests.demo_training
