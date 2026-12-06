@@ -159,6 +159,7 @@ mlflow ui --backend-store-uri .\mlruns
 | `python -m src.evaluate` | Tableau comparatif, suppression de modalité et figures |
 | `python -m pytest -q tests/test_models.py` | Dimensions, modalité absente, sur-apprentissage, reproductibilité |
 | `python -m tests.demo_training` | Entraînement de fumée sur CPU, utilisé par la CI |
+| `python build_task4_report.py` | Régénère `reports/Tache4_Ajouts_Modeles_Multimodaux.pdf` depuis `reports/metrics.json`, les ablations et les figures (reportlab requis) |
 
 Les fichiers de configuration sont `configs/model.yaml` (modalités, encodeurs, fusion, dropout de modalité) et les sections `dataset`, `features`, `train` et `evaluate` de `configs/params.yaml`. Changer d'encodeur ou de fusion se fait dans ces fichiers, sans toucher à `src/train.py`. La métrique principale est le F1 macro : les genres sont multiples et déséquilibrés, et cette mesure traite chaque genre à égalité. La précision moyenne (AP macro) est la métrique secondaire. Le seuil de décision est choisi sur la validation, et l'ensemble de test n'est évalué qu'après la sélection.
 
