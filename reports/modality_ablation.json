@@ -1,0 +1,32 @@
+{
+  "concat_seed42": {
+    "both": 0.4681,
+    "without_image": 0.449,
+    "without_text": 0.2462
+  },
+  "concat_seed43": {
+    "both": 0.4719,
+    "without_image": 0.4452,
+    "without_text": 0.2093
+  },
+  "concat_seed44": {
+    "both": 0.4652,
+    "without_image": 0.4321,
+    "without_text": 0.2441
+  },
+  "late_seed42": {
+    "both": 0.4513,
+    "without_image": 0.4276,
+    "without_text": 0.2471
+  },
+  "late_seed43": {
+    "both": 0.4583,
+    "without_image": 0.4296,
+    "without_text": 0.2549
+  },
+  "late_seed44": {
+    "both": 0.4694,
+    "without_image": 0.4295,
+    "without_text": 0.2722
+  }
+}

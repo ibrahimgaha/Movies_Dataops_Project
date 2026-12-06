@@ -9,12 +9,12 @@ stages:
       size: 34445126
     - path: data/raw/ratings_small.csv
       hash: md5
-      md5: 3931a2f9f621b3ded477ed99783f0577
-      size: 2438541
+      md5: 8864480f98416ccecaf17aa5263bbea1
+      size: 2438266
     - path: requirements.txt
       hash: md5
-      md5: 1c3dbd31b32aa6f6310333d7182e2696
-      size: 137
+      md5: 5d7f00d83d02436c27d7b10d76506851
+      size: 238
     - path: src/csv_ingestion.py
       hash: md5
       md5: 23062ccf2fb1ab311b32f523219b73ab
@@ -31,7 +31,7 @@ stages:
     outs:
     - path: data/interim/csv_ingestion.json
       hash: md5
-      md5: a8d3951f9056c51d38ef16f817f08254
+      md5: 64634be782e8f05129d4fb9835ebb099
       size: 126
     - path: data/interim/movies_ingested.csv
       hash: md5
@@ -39,8 +39,8 @@ stages:
       size: 34445196
     - path: data/interim/ratings_ingested.csv
       hash: md5
-      md5: 03077bcd00ec2e1632f20f26ac9ac4a9
-      size: 2338525
+      md5: ca345f6cdb982baf0ad30a226278c194
+      size: 2338261
   csv_validation:
     cmd: python -m src.csv_validation
     deps:
@@ -50,8 +50,8 @@ stages:
       size: 34445196
     - path: data/interim/ratings_ingested.csv
       hash: md5
-      md5: 03077bcd00ec2e1632f20f26ac9ac4a9
-      size: 2338525
+      md5: ca345f6cdb982baf0ad30a226278c194
+      size: 2338261
     - path: src/csv_ingestion.py
       hash: md5
       md5: 23062ccf2fb1ab311b32f523219b73ab
@@ -86,7 +86,7 @@ stages:
     outs:
     - path: data/interim/csv_validation.json
       hash: md5
-      md5: 368ed3ee727bbfec6e58b001cd185f44
+      md5: 3eb1ecda4dd1709240ddd9a200cd04e6
       size: 869
     - path: data/interim/movies_valid.csv
       hash: md5
@@ -94,8 +94,8 @@ stages:
       size: 34588921
     - path: data/interim/ratings_valid.csv
       hash: md5
-      md5: 213d28840d4eea8131c1fa20dbd6ac00
-      size: 2338333
+      md5: ca345f6cdb982baf0ad30a226278c194
+      size: 2338261
   image_preprocessing:
     cmd: python -m src.image_preprocessing
     deps:
@@ -114,8 +114,8 @@ stages:
       size: 2389
     - path: requirements.txt
       hash: md5
-      md5: 1c3dbd31b32aa6f6310333d7182e2696
-      size: 137
+      md5: 5d7f00d83d02436c27d7b10d76506851
+      size: 238
     - path: src/image_preprocessing.py
       hash: md5
       md5: 5f65c68e65a7a079493e4687da07e894
@@ -139,8 +139,8 @@ stages:
       size: 89
     - path: data/interim/posters_preprocessed.csv
       hash: md5
-      md5: ce5177e92976e71f0b371e0ea83d00a9
-      size: 811338
+      md5: 82e2603b96388e11800b529f20c2595c
+      size: 811339
     - path: data/interim/posters_unreadable.csv
       hash: md5
       md5: 3c98f09c669c37e4a7181b2f3b830fb2
@@ -150,8 +150,8 @@ stages:
     deps:
     - path: data/interim/posters_preprocessed.csv
       hash: md5
-      md5: ce5177e92976e71f0b371e0ea83d00a9
-      size: 811338
+      md5: 82e2603b96388e11800b529f20c2595c
+      size: 811339
     - path: data/interim/posters_unreadable.csv
       hash: md5
       md5: 3c98f09c669c37e4a7181b2f3b830fb2
@@ -190,8 +190,8 @@ stages:
       size: 18
     - path: data/interim/posters_valid.csv
       hash: md5
-      md5: ce5177e92976e71f0b371e0ea83d00a9
-      size: 811338
+      md5: 82e2603b96388e11800b529f20c2595c
+      size: 811339
   alignment:
     cmd: python -m src.alignment
     deps:
@@ -201,8 +201,8 @@ stages:
       size: 34588921
     - path: data/interim/posters_valid.csv
       hash: md5
-      md5: ce5177e92976e71f0b371e0ea83d00a9
-      size: 811338
+      md5: 82e2603b96388e11800b529f20c2595c
+      size: 811339
     - path: phase1_inventory.py
       hash: md5
       md5: 5eaec25bed547d29e43191bcb4519167
@@ -229,8 +229,8 @@ stages:
       size: 212
     - path: data/interim/posters_aligned.csv
       hash: md5
-      md5: 96a9d0b8727517e9f2d5bf3d61c91a7b
-      size: 1130903
+      md5: 9b69c02a86b8b921b959b805390537ca
+      size: 1130904
   export:
     cmd: python -m src.export_dataset
     deps:
@@ -240,11 +240,11 @@ stages:
       size: 212
     - path: data/interim/csv_ingestion.json
       hash: md5
-      md5: a8d3951f9056c51d38ef16f817f08254
+      md5: 64634be782e8f05129d4fb9835ebb099
       size: 126
     - path: data/interim/csv_validation.json
       hash: md5
-      md5: 368ed3ee727bbfec6e58b001cd185f44
+      md5: 3eb1ecda4dd1709240ddd9a200cd04e6
       size: 869
     - path: data/interim/image_preprocessing.json
       hash: md5
@@ -260,12 +260,12 @@ stages:
       size: 34588921
     - path: data/interim/posters_aligned.csv
       hash: md5
-      md5: 96a9d0b8727517e9f2d5bf3d61c91a7b
-      size: 1130903
+      md5: 9b69c02a86b8b921b959b805390537ca
+      size: 1130904
     - path: data/interim/ratings_valid.csv
       hash: md5
-      md5: 213d28840d4eea8131c1fa20dbd6ac00
-      size: 2338333
+      md5: ca345f6cdb982baf0ad30a226278c194
+      size: 2338261
     - path: src/csv_ingestion.py
       hash: md5
       md5: 23062ccf2fb1ab311b32f523219b73ab
@@ -285,21 +285,21 @@ stages:
     outs:
     - path: data/interim/export.json
       hash: md5
-      md5: 0d11cbfc53d5a542ed8e994dbe61ff36
-      size: 437
+      md5: 685c6af750393bd13eda526b35da0ef3
+      size: 438
     - path: data/processed/movies_multimodal.csv
       hash: md5
-      md5: 82c123c0a3c26f92c0d90b27b0899b4c
-      size: 36103556
+      md5: a5398f8850bbb4607746d7f730cd4287
+      size: 36103554
     - path: data/processed/poster_features.csv
       hash: md5
-      md5: 96a9d0b8727517e9f2d5bf3d61c91a7b
-      size: 1130903
+      md5: 9b69c02a86b8b921b959b805390537ca
+      size: 1130904
     - path: data/processed/ratings_prepared.csv
       hash: md5
-      md5: 213d28840d4eea8131c1fa20dbd6ac00
-      size: 2338333
+      md5: ca345f6cdb982baf0ad30a226278c194
+      size: 2338261
     - path: data/processed/statistics.json
       hash: md5
-      md5: 76f8fcfd9fd8d32b30d9ac989f80e463
-      size: 2182
+      md5: fd4b968b14f20103bde3939f0a7b2751
+      size: 2183

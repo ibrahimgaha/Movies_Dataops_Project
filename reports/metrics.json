@@ -1,0 +1,124 @@
+{
+  "metric_main": "f1_macro",
+  "metric_rationale": "Genres multiples et desequilibres entre etiquettes : le F1 macro traite chaque genre a egalite, sans masquer une classe rare.",
+  "rows": [
+    {
+      "best_epoch": [
+        2,
+        2,
+        6
+      ],
+      "epoch_seconds": 4.7267,
+      "f1_micro": 0.3331,
+      "metric_main": "f1_macro",
+      "metric_main_mean": 0.2725,
+      "metric_main_std": 0.0062,
+      "metric_secondary": "average_precision_macro",
+      "metric_secondary_mean": 0.2647,
+      "metric_secondary_std": 0.0116,
+      "modalities": "image",
+      "model": "Unimodal affiche",
+      "parameters": 269074,
+      "roc_auc_macro": 0.6871,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variant": "image"
+    },
+    {
+      "best_epoch": [
+        5,
+        4,
+        5
+      ],
+      "epoch_seconds": 5.5267,
+      "f1_micro": 0.4721,
+      "metric_main": "f1_macro",
+      "metric_main_mean": 0.4474,
+      "metric_main_std": 0.0076,
+      "metric_secondary": "average_precision_macro",
+      "metric_secondary_mean": 0.4798,
+      "metric_secondary_std": 0.0101,
+      "modalities": "text",
+      "model": "Unimodal resume",
+      "parameters": 269074,
+      "roc_auc_macro": 0.8396,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variant": "text"
+    },
+    {
+      "best_epoch": [
+        6,
+        6,
+        6
+      ],
+      "epoch_seconds": 5.9867,
+      "f1_micro": 0.5067,
+      "metric_main": "f1_macro",
+      "metric_main_mean": 0.4684,
+      "metric_main_std": 0.0027,
+      "metric_secondary": "average_precision_macro",
+      "metric_secondary_mean": 0.5059,
+      "metric_secondary_std": 0.0025,
+      "modalities": "image+text",
+      "model": "Fusion concatenation (retenue)",
+      "parameters": 466706,
+      "roc_auc_macro": 0.8509,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variant": "concat"
+    },
+    {
+      "best_epoch": [
+        6,
+        6,
+        6
+      ],
+      "epoch_seconds": 5.52,
+      "f1_micro": 0.4841,
+      "metric_main": "f1_macro",
+      "metric_main_mean": 0.4597,
+      "metric_main_std": 0.0075,
+      "metric_secondary": "average_precision_macro",
+      "metric_secondary_mean": 0.5212,
+      "metric_secondary_std": 0.0013,
+      "modalities": "image+text",
+      "model": "Fusion tardive (simple)",
+      "parameters": 344886,
+      "roc_auc_macro": 0.8603,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variant": "late"
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "summary": {
+    "best_f1_macro": 0.4684,
+    "best_model": "concat",
+    "best_unimodal_f1_macro": 0.4474,
+    "concat_vs_late": 0.0087,
+    "fusion_beats_unimodal": true,
+    "gain_vs_best_unimodal": {
+      "concat": 0.021,
+      "image": -0.1749,
+      "late": 0.0123,
+      "text": 0.0
+    }
+  }
+}

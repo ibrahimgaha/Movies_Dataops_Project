@@ -1,0 +1,5 @@
+model,variant,modalities,metric_main,metric_main_mean,metric_main_std,metric_secondary,metric_secondary_mean,metric_secondary_std,parameters,epoch_seconds
+Unimodal affiche,image,image,f1_macro,0.2725,0.0062,average_precision_macro,0.2647,0.0116,269074,4.7267
+Unimodal resume,text,text,f1_macro,0.4474,0.0076,average_precision_macro,0.4798,0.0101,269074,5.5267
+Fusion concatenation (retenue),concat,image+text,f1_macro,0.4684,0.0027,average_precision_macro,0.5059,0.0025,466706,5.9867
+Fusion tardive (simple),late,image+text,f1_macro,0.4597,0.0075,average_precision_macro,0.5212,0.0013,344886,5.52

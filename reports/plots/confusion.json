@@ -1,0 +1,45 @@
+{
+  "checkpoint": "C:\\Users\\fafaf\\Movies_Dataops_Project\\models\\concat_seed42.pt",
+  "matrices": [
+    {
+      "label": "Drama",
+      "matrix": [
+        [
+          451,
+          99
+        ],
+        [
+          343,
+          314
+        ]
+      ]
+    },
+    {
+      "label": "Comedy",
+      "matrix": [
+        [
+          557,
+          192
+        ],
+        [
+          159,
+          299
+        ]
+      ]
+    },
+    {
+      "label": "Romance",
+      "matrix": [
+        [
+          657,
+          267
+        ],
+        [
+          76,
+          207
+        ]
+      ]
+    }
+  ],
+  "threshold": 0.6500000000000001
+}
